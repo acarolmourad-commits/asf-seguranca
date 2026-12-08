@@ -74,7 +74,7 @@ footer{color:#69758a!important;border-top:1px solid var(--asf-line)!important;pa
 </div></div>
 <div class="card"><h2>Segurança no mar</h2><div class="grid">
 <div class="mini">
-<h3 id="corrente-de-retorno">Corrente de retorno</h3>
+<h3 id="corrente-de-retorno" tabindex="-1">Corrente de retorno</h3>
 <p>Mantenha a calma, sinalize para pedir ajuda e não nade contra a corrente. Se conseguir nadar sem se esgotar, nade paralelamente à praia para sair da corrente. Se não conseguir sair a nado, tente boiar para poupar energia enquanto aguarda ajuda.</p>
 <p>Fonte: <a href="https://www.seguranca.pr.gov.br/Noticia/Corpo-de-Bombeiros-reforca-orientacoes-para-banhistas-sobre-correntes-de-retorno-no-mar">orientações do Corpo de Bombeiros do Paraná</a>.</p>
 </div>
@@ -160,6 +160,20 @@ footer{color:#69758a!important;border-top:1px solid var(--asf-line)!important;pa
       nav.appendChild(a);
     });
     document.body.insertBefore(nav,document.body.firstChild);
+    var ripHeading=document.getElementById('corrente-de-retorno');
+    if(ripHeading){
+      function updateRipAnchorOffset(){
+        var stickyTop=parseFloat(getComputedStyle(nav).top)||0;
+        var pagePadding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+        ripHeading.style.scrollMarginTop=Math.max(0,Math.ceil(nav.getBoundingClientRect().height+stickyTop+16-pagePadding))+'px';
+      }
+      updateRipAnchorOffset();
+      if(typeof ResizeObserver==='function'){
+        new ResizeObserver(updateRipAnchorOffset).observe(nav);
+      }else{
+        window.addEventListener('resize',updateRipAnchorOffset);
+      }
+    }
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',injectNav);}else{injectNav();}
 })();
