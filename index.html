@@ -21,6 +21,12 @@ main{max-width:900px;margin:0 auto;padding:2rem 1rem}
 .mini{background:var(--areia);border-radius:.75rem;padding:1rem}
 .mini h3{color:var(--mar);font-size:1rem;margin-bottom:.4rem}
 .alerta{background:#fff3cd;border-left:4px solid #d7263d;border-radius:.5rem;padding:1rem;margin-top:1rem}
+.alerta-emergencia{margin:0 0 1rem;padding:.75rem}
+.alerta-emergencia h2{font-size:1rem;line-height:1.35;margin:0}
+.emergencia-acoes{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.alerta-emergencia .cta{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:.4rem .75rem;background:var(--escuro);color:#fff}
+.alerta-emergencia .cta:focus-visible{outline:3px solid var(--escuro);outline-offset:3px}
+.alerta-emergencia p+p{margin-top:.4rem}
 .check li{margin:.35rem 0 .35rem 1.2rem}
 footer{background:var(--escuro);color:#cfe;padding:1.5rem;text-align:center;font-size:.85rem;margin-top:2rem}
 footer a{color:#ff9ec0}
@@ -47,7 +53,20 @@ footer a{color:#ff9ec0}
 <header><h1>🛟 ASF Segurança</h1><p>Segurança no mar, etiqueta no pico e primeiros socorros</p></header>
 
 <main>
-<div class="card"><h2>Surfe com segurança 🌊</h2><p>Antes de entrar no mar, sempre confira a <a href="https://previsao.asf.surf/">Previsão de ondas, vento e maré</a> e escolha o pico certo no guia de <a href="https://praias.asf.surf/">Praias</a>. Em emergência, use o <a href="https://sos.asf.surf/">ASF SOS</a>.</p><a class="cta" href="https://asf.surf/">Abrir o App ASF</a></div>
+<div class="card">
+<section class="alerta alerta-emergencia" aria-labelledby="emergencia-brasil">
+<h2 id="emergencia-brasil">Emergência no Brasil</h2>
+<div class="emergencia-acoes">
+<a class="cta" href="tel:193">Bombeiros 193</a>
+<a class="cta" href="tel:192">SAMU 192</a>
+</div>
+<p><strong>Perigo na água:</strong> avise o guarda-vidas, se houver, e ligue para os Bombeiros.</p>
+<p><strong>Urgência médica:</strong> ligue para o SAMU.</p>
+<p>O <a href="https://sos.asf.surf/">ASF SOS</a> reúne contatos e orientações. Abrir a página não aciona o socorro.</p>
+</section>
+<h2>Surfe com segurança 🌊</h2>
+<p>Antes de entrar no mar, sempre confira a <a href="https://previsao.asf.surf/">Previsão de ondas, vento e maré</a> e escolha o pico certo no guia de <a href="https://praias.asf.surf/">Praias</a>.</p>
+<a class="cta" href="https://asf.surf/">Abrir o App ASF</a></div>
 <div class="card"><h2>Regras de prioridade (etiqueta no pico)</h2><div class="grid">
 <div class="mini"><h3>Prioridade do inside</h3><p>A surfista mais próxima do pico (por onde a onda quebra) tem preferência.</p></div>
 <div class="mini"><h3>Não rabeie (drop in)</h3><p>Nunca dropar na frente de quem já está na onda.</p></div>
